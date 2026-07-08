@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Lula Onboarding Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#283A5D; --green:#28B97B; --blue:#1369E9; --bg:#EDF4FE;
+  --card:#FFFFFF; --line:#D5E2F5; --gray:#6B7A99; --tint:#E9F1FF;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--navy);
+  font-size:15px;line-height:1.5;min-height:100vh;padding-bottom:60px}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px}
+/* Header */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px;border-bottom:2px solid var(--green);margin-bottom:20px}
+.logo svg{height:34px;width:auto;display:block}
+.sync{font-size:12px;font-weight:500;color:var(--gray);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:4px 12px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.sync .dot{width:8px;height:8px;border-radius:50%;background:var(--gray);flex:none}
+.sync.ok .dot{background:var(--green)} .sync.busy .dot{background:var(--blue)} .sync.err .dot{background:#E0685E}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em}
+h1 .p, h2 .p{color:var(--green)}
+h2{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--gray);font-size:13.5px;margin-top:2px}
+/* Buttons */
+.btn{font-family:inherit;font-size:14px;font-weight:600;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;
+  background:var(--green);color:#fff;transition:filter .15s}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:var(--card);color:var(--navy);border:1px solid var(--line)}
+.btn.blue{background:var(--blue)}
+.btn.sm{font-size:12.5px;padding:7px 12px;border-radius:10px}
+.btn.danger{background:var(--card);color:#C6483E;border:1px solid #F0CBC8}
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+/* Home list */
+.homehead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.searchbox{width:100%;font-family:inherit;font-size:14.5px;color:var(--navy);background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;outline:none}
+.searchbox:focus{border-color:var(--blue)}
+.clientrow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.clientrow:hover{border-color:var(--green)}
+.clientrow .info{flex:1;min-width:0}
+.clientrow .nm{font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clientrow .meta{font-size:12.5px;color:var(--gray);margin-top:1px}
+.ring{position:relative;width:46px;height:46px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.empty{color:var(--gray);text-align:center;padding:34px 10px;font-size:14px}
+/* Client view */
+.backrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.namein{font-family:inherit;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--navy);
+  border:none;background:transparent;border-bottom:2px dashed transparent;width:100%;outline:none;padding:2px 0}
+.namein:hover,.namein:focus{border-bottom-color:var(--line)}
+.fieldrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.field{flex:1;min-width:160px}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.field input{width:100%;font-family:inherit;font-size:14px;color:var(--navy);background:var(--bg);
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;outline:none}
+.field input:focus{border-color:var(--blue)}
+.overall{margin-top:14px}
+.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--green);width:0;transition:width .3s}
+.barlabel{display:flex;justify-content:space-between;font-size:12px;color:var(--gray);font-weight:500;margin-bottom:5px}
+/* Sections */
+.sect{margin-top:6px}
+.secthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 8px}
+.secthead .t{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.secthead .c{font-size:12px;color:var(--gray);font-weight:500}
+.items{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;cursor:pointer;border-top:1px solid var(--line)}
+.item:first-child{border-top:none}
+.item:active{background:var(--tint)}
+.box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);margin-top:1px;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;background:#fff}
+.item.done .box{background:var(--green);border-color:var(--green)}
+.box svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:all .15s}
+.item.done .box svg{opacity:1;transform:scale(1)}
+.item .txt{flex:1}
+.item .main{font-size:14.5px;font-weight:500}
+.item .d{font-size:12.5px;color:var(--gray)}
+.item.done .main{color:var(--gray);text-decoration:line-through;text-decoration-color:var(--line)}
+/* Notes */
+textarea{width:100%;font-family:inherit;font-size:14px;color:var(--navy);background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:96px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--blue)}
+.foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stamp{font-size:11.5px;color:var(--gray)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;
+  font-size:13px;font-weight:500;padding:10px 18px;border-radius:12px;transition:transform .25s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.setup{background:#FFF7E8;border:1px solid #F2DEB2;color:#7A5A18;border-radius:14px;padding:12px 14px;font-size:13px;margin-bottom:14px}
+.hidden{display:none}
+@media(max-width:480px){ .wrap{padding:14px 12px} h1{font-size:22px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><svg width="1720" height="581" viewBox="0 0 1720 581" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M910.02 28.9578C910.056 21.1842 913.586 13.8343 919.6 8.91412L921.528 7.33763C932.275 -1.454 947.792 -1.20605 958.254 7.92445C966.31 14.9559 971.026 25.0384 971.05 35.7353C971.09 52.8246 969.932 82.1031 968.617 119.512C966.469 180.64 964.415 208.085 964.415 232.057C964.415 237.614 964.826 242.832 965.544 247.707C970.071 278.428 1007.6 276.374 1009.97 245.411C1010.28 241.268 1010.31 236.993 1009.96 232.628C1003.63 153.52 1066.96 83.3967 1131.86 127.277C1133.76 128.559 1136.4 128.018 1137.81 126.211C1149.73 110.892 1174.31 110.8 1183.52 125.426C1187.45 131.654 1184.73 140.55 1182.94 152.076C1176.64 192.638 1175.06 209.642 1172.62 235.35C1170.18 261.059 1171.65 274.837 1183.16 274.837C1194.67 274.837 1194.76 261.148 1203.72 264.834C1212 268.242 1207.99 282.239 1203.19 296.175C1198.4 310.112 1188.47 324.053 1168.16 324.053C1153.64 324.053 1144.03 306.301 1139.73 296.172C1138.65 293.63 1134.92 293.312 1133.58 295.726C1114.14 330.723 1065.47 334.896 1040.36 303.718L1035.32 297.462C1034.01 295.833 1031.47 296.039 1030.44 297.857C1011.41 331.358 964.262 334.256 941.279 303.339L936.953 297.519C935.671 295.793 933.092 295.782 931.794 297.496L930.278 299.497C904.182 333.954 860.758 333.207 835.661 298.014C834.266 296.058 831.365 296.031 829.916 297.948C802.971 333.593 749.349 334.093 722.061 298.711C720.386 296.54 716.913 296.76 715.286 298.967C709.019 307.467 693.294 324.053 665.996 324.053C629.294 324.053 632.375 312.038 610.467 312.038C588.558 312.038 582.477 324.053 547.466 324.053C507.387 324.053 509.019 288.423 514.258 252.762C523.308 181.58 521.418 103.625 518.45 30.7936C517.795 21.9985 521.508 13.401 528.468 7.98989L530.079 6.73774C540.965 -1.7257 556.347 -1.16789 566.592 8.06185C574.319 15.0233 578.844 24.8514 578.982 35.2547C579.875 102.139 577.012 207.86 573.356 236.627C569.699 265.395 576.855 272.976 597.59 265.395C618.325 257.813 635.01 257.715 657.203 265.395C679.397 273.074 695.875 266.312 695.875 232.057C695.875 217.321 696.384 199.767 695.66 180.64C696.407 166.407 695.238 152.119 694.07 142.33C693.134 134.491 695.725 126.526 701.476 121.121C712.124 111.111 728.786 111.141 739.496 121.085C747.021 128.072 751.421 137.898 750.986 148.161C750.611 156.981 749.849 168.561 748.301 180.64C747.581 199.663 745.805 217.138 745.805 232.057C745.805 239.624 747.242 246.831 749.491 253.477C758.388 279.761 793.614 279.312 802.146 252.907C804.252 246.391 805.59 239.372 805.59 232.057C805.59 217.321 806.1 199.767 805.375 180.64C806.145 165.984 804.882 151.269 803.681 141.469C802.783 134.138 805.114 126.689 810.371 121.505C820.633 111.386 837.258 111.431 847.68 121.386C854.766 128.154 858.935 137.612 858.515 147.405C858.131 156.34 857.346 168.263 855.74 180.64C855.062 198.059 853.344 198.922 853.344 236.627C853.344 237.131 853.349 237.638 853.361 238.146C854.358 281.733 909.469 281.587 910.476 238C910.486 237.54 910.492 237.082 910.492 236.627C910.492 196.216 911.181 164.84 911.181 119.512C911.181 74.1834 909.882 59.3473 910.02 28.9578ZM1058.07 218.247C1058.07 254.436 1071.57 269.557 1092.9 269.557C1114.22 269.557 1122.09 246.361 1124.88 213.501C1127.68 180.64 1117.78 160.086 1097.87 160.086C1077.97 160.086 1058.07 182.059 1058.07 218.247Z" fill="#28B97B"/>
+<path d="M14.3127 431.295H30.4941L68.5423 524.229H69.8543L107.902 431.295H124.084V543.253H111.401V458.191H110.308L75.321 543.253H63.0756L28.0888 458.191H26.9954V543.253H14.3127V431.295ZM172.035 545.221C166.714 545.221 161.886 544.219 157.549 542.214C153.212 540.173 149.768 537.24 147.217 533.413C144.665 529.55 143.39 524.885 143.39 519.418C143.39 514.607 144.337 510.708 146.233 507.719C148.128 504.695 150.661 502.326 153.831 500.613C157.002 498.9 160.501 497.624 164.327 496.786C168.19 495.911 172.072 495.219 175.971 494.709C181.074 494.053 185.21 493.561 188.381 493.233C191.588 492.868 193.92 492.267 195.378 491.429C196.872 490.59 197.619 489.133 197.619 487.055V486.618C197.619 481.224 196.143 477.033 193.191 474.045C190.276 471.056 185.848 469.562 179.907 469.562C173.748 469.562 168.919 470.91 165.421 473.607C161.922 476.304 159.462 479.183 158.041 482.245L145.795 477.871C147.982 472.769 150.897 468.797 154.542 465.954C158.223 463.075 162.232 461.07 166.569 459.941C170.942 458.774 175.242 458.191 179.47 458.191C182.167 458.191 185.265 458.519 188.763 459.175C192.299 459.795 195.706 461.089 198.986 463.057C202.303 465.025 205.054 467.995 207.241 471.967C209.428 475.94 210.521 481.261 210.521 487.93V543.253H197.619V531.882H196.963C196.089 533.704 194.631 535.654 192.59 537.732C190.549 539.809 187.834 541.576 184.445 543.034C181.055 544.492 176.919 545.221 172.035 545.221ZM174.003 533.632C179.106 533.632 183.406 532.629 186.905 530.625C190.44 528.62 193.1 526.033 194.886 522.862C196.708 519.691 197.619 516.357 197.619 512.858V501.05C197.073 501.706 195.87 502.307 194.011 502.854C192.189 503.364 190.075 503.82 187.67 504.221C185.301 504.585 182.987 504.913 180.727 505.205C178.504 505.46 176.7 505.679 175.315 505.861C171.962 506.298 168.828 507.009 165.913 507.993C163.034 508.94 160.701 510.38 158.915 512.311C157.166 514.207 156.291 516.794 156.291 520.074C156.291 524.557 157.95 527.946 161.266 530.242C164.619 532.502 168.865 533.632 174.003 533.632ZM243.904 512.639L243.685 496.677H246.309L283.045 459.285H299.008L259.866 498.863H258.773L243.904 512.639ZM231.877 543.253V431.295H244.778V543.253H231.877ZM285.232 543.253L252.432 501.706L261.616 492.741L301.632 543.253H285.232ZM345.169 545.002C337.078 545.002 330.099 543.216 324.232 539.645C318.401 536.037 313.9 531.008 310.729 524.557C307.595 518.07 306.028 510.526 306.028 501.925C306.028 493.324 307.595 485.743 310.729 479.183C313.9 472.587 318.309 467.448 323.958 463.767C329.644 460.05 336.277 458.191 343.857 458.191C348.23 458.191 352.549 458.92 356.813 460.378C361.077 461.836 364.959 464.205 368.457 467.485C371.956 470.728 374.744 475.029 376.821 480.386C378.899 485.743 379.937 492.34 379.937 500.175V505.642H315.212V494.49H366.817C366.817 489.752 365.87 485.525 363.975 481.807C362.116 478.09 359.455 475.156 355.993 473.006C352.567 470.856 348.522 469.781 343.857 469.781C338.718 469.781 334.272 471.056 330.518 473.607C326.801 476.122 323.94 479.402 321.936 483.447C319.931 487.493 318.929 491.83 318.929 496.458V503.893C318.929 510.234 320.022 515.61 322.209 520.019C324.432 524.393 327.512 527.728 331.448 530.024C335.384 532.283 339.958 533.413 345.169 533.413C348.558 533.413 351.62 532.939 354.353 531.992C357.123 531.008 359.51 529.55 361.514 527.618C363.519 525.65 365.068 523.208 366.161 520.293L378.625 523.792C377.313 528.019 375.108 531.736 372.011 534.944C368.913 538.114 365.086 540.592 360.53 542.378C355.975 544.128 350.854 545.002 345.169 545.002ZM440.225 431.295H456.406L494.454 524.229H495.766L533.815 431.295H549.996V543.253H537.313V458.191H536.22L501.233 543.253H488.988L454.001 458.191H452.908V543.253H440.225V431.295ZM597.947 545.221C592.627 545.221 587.798 544.219 583.461 542.214C579.124 540.173 575.68 537.24 573.129 533.413C570.578 529.55 569.302 524.885 569.302 519.418C569.302 514.607 570.25 510.708 572.145 507.719C574.04 504.695 576.573 502.326 579.743 500.613C582.914 498.9 586.413 497.624 590.239 496.786C594.103 495.911 597.984 495.219 601.883 494.709C606.986 494.053 611.122 493.561 614.293 493.233C617.5 492.868 619.832 492.267 621.29 491.429C622.784 490.59 623.532 489.133 623.532 487.055V486.618C623.532 481.224 622.056 477.033 619.104 474.045C616.188 471.056 611.76 469.562 605.819 469.562C599.66 469.562 594.831 470.91 591.333 473.607C587.834 476.304 585.374 479.183 583.953 482.245L571.707 477.871C573.894 472.769 576.81 468.797 580.454 465.954C584.135 463.075 588.144 461.07 592.481 459.941C596.854 458.774 601.155 458.191 605.382 458.191C608.079 458.191 611.177 458.519 614.676 459.175C618.211 459.795 621.618 461.089 624.898 463.057C628.215 465.025 630.966 467.995 633.153 471.967C635.34 475.94 636.433 481.261 636.433 487.93V543.253H623.532V531.882H622.876C622.001 533.704 620.543 535.654 618.502 537.732C616.461 539.809 613.746 541.576 610.357 543.034C606.967 544.492 602.831 545.221 597.947 545.221ZM599.915 533.632C605.018 533.632 609.318 532.629 612.817 530.625C616.352 528.62 619.012 526.033 620.798 522.862C622.62 519.691 623.532 516.357 623.532 512.858V501.05C622.985 501.706 621.782 502.307 619.924 502.854C618.101 503.364 615.988 503.82 613.582 504.221C611.213 504.585 608.899 504.913 606.639 505.205C604.416 505.46 602.612 505.679 601.227 505.861C597.875 506.298 594.74 507.009 591.825 507.993C588.946 508.94 586.613 510.38 584.827 512.311C583.078 514.207 582.203 516.794 582.203 520.074C582.203 524.557 583.862 527.946 587.178 530.242C590.531 532.502 594.777 533.632 599.915 533.632ZM657.789 543.253V459.285H670.69V543.253H657.789ZM664.349 445.29C661.834 445.29 659.666 444.433 657.844 442.72C656.058 441.008 655.165 438.948 655.165 436.543C655.165 434.138 656.058 432.079 657.844 430.366C659.666 428.653 661.834 427.796 664.349 427.796C666.864 427.796 669.014 428.653 670.8 430.366C672.622 432.079 673.533 434.138 673.533 436.543C673.533 438.948 672.622 441.008 670.8 442.72C669.014 444.433 666.864 445.29 664.349 445.29ZM705.03 492.741V543.253H692.128V459.285H704.593V472.405H705.686C707.654 468.141 710.642 464.715 714.651 462.127C718.66 459.503 723.835 458.191 730.177 458.191C735.862 458.191 740.837 459.357 745.101 461.69C749.365 463.986 752.681 467.485 755.05 472.186C757.419 476.851 758.603 482.755 758.603 489.898V543.253H745.702V490.773C745.702 484.176 743.989 479.038 740.563 475.357C737.138 471.639 732.436 469.781 726.459 469.781C722.341 469.781 718.66 470.673 715.417 472.459C712.209 474.245 709.677 476.851 707.818 480.277C705.959 483.702 705.03 487.857 705.03 492.741ZM816.504 459.285V470.218H772.989V459.285H816.504ZM785.672 439.167H798.574V519.199C798.574 522.844 799.102 525.577 800.159 527.4C801.252 529.185 802.637 530.388 804.314 531.008C806.026 531.591 807.831 531.882 809.726 531.882C811.147 531.882 812.313 531.809 813.224 531.664C814.135 531.481 814.864 531.336 815.411 531.226L818.035 542.816C817.16 543.144 815.939 543.472 814.372 543.8C812.805 544.164 810.819 544.346 808.414 544.346C804.769 544.346 801.198 543.563 797.699 541.996C794.237 540.428 791.358 538.041 789.062 534.834C786.802 531.627 785.672 527.582 785.672 522.698V439.167ZM868.023 545.002C859.932 545.002 852.953 543.216 847.085 539.645C841.254 536.037 836.753 531.008 833.583 524.557C830.448 518.07 828.881 510.526 828.881 501.925C828.881 493.324 830.448 485.743 833.583 479.183C836.753 472.587 841.163 467.448 846.812 463.767C852.497 460.05 859.13 458.191 866.711 458.191C871.084 458.191 875.403 458.92 879.667 460.378C883.931 461.836 887.812 464.205 891.311 467.485C894.81 470.728 897.598 475.029 899.675 480.386C901.752 485.743 902.791 492.34 902.791 500.175V505.642H838.065V494.49H889.671C889.671 489.752 888.723 485.525 886.828 481.807C884.97 478.09 882.309 475.156 878.847 473.006C875.421 470.856 871.376 469.781 866.711 469.781C861.572 469.781 857.126 471.056 853.372 473.607C849.655 476.122 846.794 479.402 844.789 483.447C842.785 487.493 841.783 491.83 841.783 496.458V503.893C841.783 510.234 842.876 515.61 845.063 520.019C847.286 524.393 850.365 527.728 854.301 530.024C858.238 532.283 862.811 533.413 868.023 533.413C871.412 533.413 874.474 532.939 877.207 531.992C879.977 531.008 882.364 529.55 884.368 527.618C886.373 525.65 887.922 523.208 889.015 520.293L901.479 523.792C900.167 528.019 897.962 531.736 894.864 534.944C891.767 538.114 887.94 540.592 883.384 542.378C878.829 544.128 873.708 545.002 868.023 545.002ZM933.126 492.741V543.253H920.225V459.285H932.689V472.405H933.782C935.75 468.141 938.739 464.715 942.748 462.127C946.756 459.503 951.932 458.191 958.273 458.191C963.958 458.191 968.933 459.357 973.197 461.69C977.461 463.986 980.777 467.485 983.146 472.186C985.515 476.851 986.7 482.755 986.7 489.898V543.253H973.798V490.773C973.798 484.176 972.085 479.038 968.66 475.357C965.234 471.639 960.532 469.781 954.556 469.781C950.437 469.781 946.756 470.673 943.513 472.459C940.306 474.245 937.773 476.851 935.914 480.277C934.055 483.702 933.126 487.857 933.126 492.741ZM1032.79 545.221C1027.47 545.221 1022.64 544.219 1018.31 542.214C1013.97 540.173 1010.52 537.24 1007.97 533.413C1005.42 529.55 1004.15 524.885 1004.15 519.418C1004.15 514.607 1005.09 510.708 1006.99 507.719C1008.88 504.695 1011.42 502.326 1014.59 500.613C1017.76 498.9 1021.26 497.624 1025.08 496.786C1028.95 495.911 1032.83 495.219 1036.73 494.709C1041.83 494.053 1045.97 493.561 1049.14 493.233C1052.35 492.868 1054.68 492.267 1056.14 491.429C1057.63 490.59 1058.38 489.133 1058.38 487.055V486.618C1058.38 481.224 1056.9 477.033 1053.95 474.045C1051.03 471.056 1046.61 469.562 1040.66 469.562C1034.51 469.562 1029.68 470.91 1026.18 473.607C1022.68 476.304 1020.22 479.183 1018.8 482.245L1006.55 477.871C1008.74 472.769 1011.65 468.797 1015.3 465.954C1018.98 463.075 1022.99 461.07 1027.33 459.941C1031.7 458.774 1036 458.191 1040.23 458.191C1042.92 458.191 1046.02 458.519 1049.52 459.175C1053.06 459.795 1056.46 461.089 1059.74 463.057C1063.06 465.025 1065.81 467.995 1068 471.967C1070.18 475.94 1071.28 481.261 1071.28 487.93V543.253H1058.38V531.882H1057.72C1056.85 533.704 1055.39 535.654 1053.35 537.732C1051.31 539.809 1048.59 541.576 1045.2 543.034C1041.81 544.492 1037.68 545.221 1032.79 545.221ZM1034.76 533.632C1039.86 533.632 1044.16 532.629 1047.66 530.625C1051.2 528.62 1053.86 526.033 1055.64 522.862C1057.47 519.691 1058.38 516.357 1058.38 512.858V501.05C1057.83 501.706 1056.63 502.307 1054.77 502.854C1052.95 503.364 1050.83 503.82 1048.43 504.221C1046.06 504.585 1043.74 504.913 1041.48 505.205C1039.26 505.46 1037.46 505.679 1036.07 505.861C1032.72 506.298 1029.59 507.009 1026.67 507.993C1023.79 508.94 1021.46 510.38 1019.67 512.311C1017.92 514.207 1017.05 516.794 1017.05 520.074C1017.05 524.557 1018.71 527.946 1022.02 530.242C1025.38 532.502 1029.62 533.632 1034.76 533.632ZM1105.54 492.741V543.253H1092.63V459.285H1105.1V472.405H1106.19C1108.16 468.141 1111.15 464.715 1115.16 462.127C1119.17 459.503 1124.34 458.191 1130.68 458.191C1136.37 458.191 1141.34 459.357 1145.61 461.69C1149.87 463.986 1153.19 467.485 1155.56 472.186C1157.92 476.851 1159.11 482.755 1159.11 489.898V543.253H1146.21V490.773C1146.21 484.176 1144.49 479.038 1141.07 475.357C1137.64 471.639 1132.94 469.781 1126.96 469.781C1122.85 469.781 1119.17 470.673 1115.92 472.459C1112.71 474.245 1110.18 476.851 1108.32 480.277C1106.46 483.702 1105.54 487.857 1105.54 492.741ZM1214.6 545.002C1206.73 545.002 1199.95 543.144 1194.27 539.426C1188.58 535.709 1184.21 530.588 1181.15 524.065C1178.09 517.541 1176.56 510.088 1176.56 501.706C1176.56 493.178 1178.12 485.652 1181.26 479.129C1184.43 472.569 1188.84 467.448 1194.49 463.767C1200.17 460.05 1206.81 458.191 1214.39 458.191C1220.29 458.191 1225.61 459.285 1230.35 461.471C1235.09 463.658 1238.97 466.719 1241.99 470.655C1245.02 474.591 1246.89 479.183 1247.62 484.431H1234.72C1233.74 480.605 1231.55 477.215 1228.16 474.263C1224.81 471.275 1220.29 469.781 1214.6 469.781C1209.58 469.781 1205.17 471.093 1201.38 473.717C1197.62 476.304 1194.69 479.967 1192.57 484.705C1190.5 489.406 1189.46 494.927 1189.46 501.269C1189.46 507.756 1190.48 513.405 1192.52 518.215C1194.6 523.026 1197.51 526.762 1201.27 529.422C1205.06 532.083 1209.5 533.413 1214.6 533.413C1217.96 533.413 1221 532.83 1223.73 531.664C1226.47 530.497 1228.78 528.821 1230.68 526.634C1232.57 524.448 1233.92 521.824 1234.72 518.762H1247.62C1246.89 523.719 1245.09 528.183 1242.21 532.156C1239.37 536.092 1235.6 539.226 1230.9 541.558C1226.23 543.854 1220.8 545.002 1214.6 545.002ZM1299.5 545.002C1291.41 545.002 1284.43 543.216 1278.56 539.645C1272.73 536.037 1268.23 531.008 1265.06 524.557C1261.92 518.07 1260.36 510.526 1260.36 501.925C1260.36 493.324 1261.92 485.743 1265.06 479.183C1268.23 472.587 1272.64 467.448 1278.29 463.767C1283.97 460.05 1290.6 458.191 1298.19 458.191C1302.56 458.191 1306.88 458.92 1311.14 460.378C1315.41 461.836 1319.29 464.205 1322.79 467.485C1326.28 470.728 1329.07 475.029 1331.15 480.386C1333.23 485.743 1334.27 492.34 1334.27 500.175V505.642H1269.54V494.49H1321.15C1321.15 489.752 1320.2 485.525 1318.3 481.807C1316.44 478.09 1313.78 475.156 1310.32 473.006C1306.9 470.856 1302.85 469.781 1298.19 469.781C1293.05 469.781 1288.6 471.056 1284.85 473.607C1281.13 476.122 1278.27 479.402 1276.26 483.447C1274.26 487.493 1273.26 491.83 1273.26 496.458V503.893C1273.26 510.234 1274.35 515.61 1276.54 520.019C1278.76 524.393 1281.84 527.728 1285.78 530.024C1289.71 532.283 1294.29 533.413 1299.5 533.413C1302.89 533.413 1305.95 532.939 1308.68 531.992C1311.45 531.008 1313.84 529.55 1315.84 527.618C1317.85 525.65 1319.4 523.208 1320.49 520.293L1332.95 523.792C1331.64 528.019 1329.44 531.736 1326.34 534.944C1323.24 538.114 1319.41 540.592 1314.86 542.378C1310.3 544.128 1305.18 545.002 1299.5 545.002ZM1394.55 543.253V431.295H1462.12V443.322H1408.11V481.151H1458.62V493.178H1408.11V531.226H1463V543.253H1394.55ZM1507.33 545.221C1502 545.221 1497.18 544.219 1492.84 542.214C1488.5 540.173 1485.06 537.24 1482.51 533.413C1479.96 529.55 1478.68 524.885 1478.68 519.418C1478.68 514.607 1479.63 510.708 1481.52 507.719C1483.42 504.695 1485.95 502.326 1489.12 500.613C1492.29 498.9 1495.79 497.624 1499.62 496.786C1503.48 495.911 1507.36 495.219 1511.26 494.709C1516.36 494.053 1520.5 493.561 1523.67 493.233C1526.88 492.868 1529.21 492.267 1530.67 491.429C1532.16 490.59 1532.91 489.133 1532.91 487.055V486.618C1532.91 481.224 1531.43 477.033 1528.48 474.045C1525.57 471.056 1521.14 469.562 1515.2 469.562C1509.04 469.562 1504.21 470.91 1500.71 473.607C1497.21 476.304 1494.75 479.183 1493.33 482.245L1481.09 477.871C1483.27 472.769 1486.19 468.797 1489.83 465.954C1493.51 463.075 1497.52 461.07 1501.86 459.941C1506.23 458.774 1510.53 458.191 1514.76 458.191C1517.46 458.191 1520.56 458.519 1524.05 459.175C1527.59 459.795 1531 461.089 1534.28 463.057C1537.59 465.025 1540.34 467.995 1542.53 471.967C1544.72 475.94 1545.81 481.261 1545.81 487.93V543.253H1532.91V531.882H1532.25C1531.38 533.704 1529.92 535.654 1527.88 537.732C1525.84 539.809 1523.12 541.576 1519.74 543.034C1516.35 544.492 1512.21 545.221 1507.33 545.221ZM1509.29 533.632C1514.4 533.632 1518.7 532.629 1522.2 530.625C1525.73 528.62 1528.39 526.033 1530.18 522.862C1532 519.691 1532.91 516.357 1532.91 512.858V501.05C1532.36 501.706 1531.16 502.307 1529.3 502.854C1527.48 503.364 1525.37 503.82 1522.96 504.221C1520.59 504.585 1518.28 504.913 1516.02 505.205C1513.79 505.46 1511.99 505.679 1510.61 505.861C1507.25 506.298 1504.12 507.009 1501.2 507.993C1498.32 508.94 1495.99 510.38 1494.21 512.311C1492.46 514.207 1491.58 516.794 1491.58 520.074C1491.58 524.557 1493.24 527.946 1496.56 530.242C1499.91 532.502 1504.16 533.632 1509.29 533.632ZM1626.65 478.09L1615.06 481.37C1614.33 479.438 1613.25 477.562 1611.83 475.739C1610.45 473.881 1608.55 472.35 1606.14 471.147C1603.74 469.945 1600.66 469.343 1596.91 469.343C1591.77 469.343 1587.49 470.528 1584.06 472.897C1580.67 475.229 1578.98 478.199 1578.98 481.807C1578.98 485.014 1580.14 487.547 1582.47 489.406C1584.81 491.265 1588.45 492.814 1593.41 494.053L1605.87 497.114C1613.38 498.936 1618.97 501.724 1622.65 505.478C1626.34 509.195 1628.18 513.988 1628.18 519.855C1628.18 524.666 1626.79 528.967 1624.02 532.757C1621.29 536.547 1617.46 539.536 1612.54 541.722C1607.62 543.909 1601.9 545.002 1595.38 545.002C1586.81 545.002 1579.72 543.144 1574.11 539.426C1568.5 535.709 1564.94 530.279 1563.45 523.136L1575.7 520.074C1576.86 524.593 1579.07 527.983 1582.31 530.242C1585.59 532.502 1589.87 533.632 1595.16 533.632C1601.17 533.632 1605.94 532.356 1609.48 529.805C1613.05 527.217 1614.84 524.12 1614.84 520.511C1614.84 517.596 1613.82 515.154 1611.78 513.186C1609.73 511.182 1606.6 509.687 1602.37 508.703L1588.38 505.423C1580.69 503.601 1575.04 500.777 1571.43 496.95C1567.86 493.087 1566.07 488.258 1566.07 482.463C1566.07 477.726 1567.4 473.534 1570.06 469.89C1572.76 466.245 1576.42 463.385 1581.05 461.307C1585.72 459.23 1591 458.191 1596.91 458.191C1605.22 458.191 1611.74 460.013 1616.48 463.658C1621.25 467.302 1624.64 472.113 1626.65 478.09ZM1653.71 574.741C1651.53 574.741 1649.58 574.559 1647.86 574.194C1646.15 573.866 1644.97 573.538 1644.31 573.21L1647.59 561.84C1650.73 562.641 1653.49 562.933 1655.9 562.714C1658.31 562.496 1660.44 561.421 1662.3 559.489C1664.19 557.594 1665.92 554.514 1667.49 550.25L1669.9 543.69L1638.84 459.285H1652.84L1676.02 526.197H1676.89L1700.07 459.285H1714.07L1678.42 555.498C1676.82 559.835 1674.83 563.425 1672.46 566.268C1670.1 569.147 1667.34 571.279 1664.21 572.664C1661.11 574.049 1657.61 574.741 1653.71 574.741Z" fill="#667085"/>
+</svg>
+</div>
+    <div class="sync" id="syncPill"><span class="dot"></span><span id="syncTxt">Local</span></div>
+  </div>
+
+  <div id="setupNote" class="setup hidden">
+    <strong>Setup needed:</strong> paste your Supabase anon key into <code>SUPABASE_ANON_KEY</code> at the top of this file. Until then, everything saves locally on this device only.
+  </div>
+
+  <!-- HOME VIEW -->
+  <div id="homeView">
+    <div class="homehead">
+      <div>
+        <h1>Onboarding Checklists<span class="p">.</span></h1>
+        <div class="sub">One checklist per client — open, verify, check off.</div>
+      </div>
+      <button class="btn" id="newBtn">+ New client</button>
+    </div>
+    <input class="searchbox" id="searchIn" type="text" placeholder="Search clients…">
+    <div id="clientList"></div>
+  </div>
+
+  <!-- CLIENT VIEW -->
+  <div id="clientView" class="hidden">
+    <div class="backrow">
+      <button class="btn ghost sm" id="backBtn">&#8592; All clients</button>
+      <button class="btn blue sm" id="copyBtn">Copy Salesforce link</button>
+    </div>
+    <div class="card">
+      <input class="namein" id="nameIn" type="text" placeholder="Client name">
+      <div class="fieldrow">
+        <div class="field"><label>Go-Live Date</label><input type="date" id="goliveIn"></div>
+      </div>
+      <div class="overall">
+        <div class="barlabel"><span>Overall progress</span><span id="overallPct">0%</span></div>
+        <div class="bar"><i id="overallBar"></i></div>
+      </div>
+    </div>
+    <div id="sections"></div>
+    <div class="secthead"><span class="t">Notes</span></div>
+    <textarea id="notesIn" placeholder="Pain points, context, follow-ups…"></textarea>
+    <div class="foot">
+      <span class="stamp" id="stamp"></span>
+      <button class="btn danger sm" id="delBtn">Delete client</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= CONFIG ================= */
+const SUPABASE_URL = "https://bhnupipukgotsecawnhl.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJobnVwaXB1a2dvdHNlY2F3bmhsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5MzUyNTAsImV4cCI6MjA5NjUxMTI1MH0.HPgjzZK2Ow-45kbD8DFvM5cMPaVqnuhc1tCv7wvFlOg";
+const TABLE = "onboarding_checklists";
+const LS_KEY = "lula_ocl_cache_v1";
+
+/* ================= CHECKLIST DEFINITION ================= */
+const GROUPS = [
+  { id:"call", title:"Onboarding Call", items:[
+    { k:"coi_call",     t:"COI",                              d:"review insurance requirements and confirm collection status" },
+    { k:"portal_demo",  t:"Portal demo",                      d:"walk through the Lula portal" },
+    { k:"pms_demo",     t:"PMS demo",                         d:"walk through the integration workflow in their PMS" },
+    { k:"channel",      t:"Slack / Teams channel",            d:"channel created and client team added" },
+    { k:"acct_verify",  t:"Account information verification", d:"properties, contacts, NTEs, preferences" },
+    { k:"pms_access",   t:"Full PMS access",                  d:"Lula has full access granted" },
+    { k:"recurring",    t:"Recurring meetings",               d:"standing check-in cadence scheduled" },
+    { k:"followup",     t:"Follow-up email",                  d:"post-call recap sent with documents attached" },
+  ]},
+  { id:"precall", title:"Admin — Pre-Call Setup", items:[
+    { k:"form_sent",       t:"Onboarding form sent" },
+    { k:"form_completed",  t:"Onboarding form completed" },
+    { k:"integration_sent",t:"Integration steps sent" },
+    { k:"call_scheduled",  t:"Onboarding call scheduled" },
+    { k:"coi_requested",   t:"COI requested" },
+    { k:"start_date",      t:"Start date confirmed" },
+    { k:"pain_points",     t:"Client pain points discovered" },
+  ]},
+  { id:"docs", title:"Admin — Documents & Compliance", items:[
+    { k:"coi_received", t:"COI completed / received" },
+    { k:"w9",           t:"W9 received" },
+    { k:"ach",          t:"ACH received" },
+    { k:"contacts",     t:"Contact information collected" },
+  ]},
+  { id:"sf", title:"Admin — Salesforce", items:[
+    { k:"sf_coi",      t:"COI uploaded" },
+    { k:"sf_coverage", t:"Coverage report uploaded" },
+    { k:"sf_profile",  t:"Onboarding profile uploaded" },
+    { k:"sf_contract", t:"Contract uploaded" },
+    { k:"sf_account",  t:"Account information updated" },
+    { k:"sf_opp",      t:"Opportunity (Pilot) information completed" },
+  ]},
+  { id:"admin", title:"Admin — Lula Admin", items:[
+    { k:"admin_profile", t:"Onboarding profile info entered in Admin" },
+  ]},
+];
+const TOTAL_ITEMS = GROUPS.reduce((n,g)=>n+g.items.length,0);
+
+/* ================= STATE ================= */
+let cache = loadCache();          // { clients: { id: record } }
+let current = null;               // active client id
+let pushTimer = null;
+const hasKey = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith("PASTE_");
+
+function loadCache(){
+  try{ const c = JSON.parse(localStorage.getItem(LS_KEY)); if(c && c.clients) return c; }catch(e){}
+  return { clients:{} };
+}
+function saveCache(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(cache)); }catch(e){} }
+
+function blankRecord(id, name){
+  const now = new Date().toISOString();
+  return { id, name, data:{ goLive:"", notes:"", items:{}, fieldTs:{ name:now, goLive:now, notes:now } }, updated_at: now };
+}
+
+/* ================= SUPABASE (REST) ================= */
+async function sb(path, opts={}){
+  const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
+    ...opts,
+    headers: {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      ...(opts.headers||{})
+    }
+  });
+  if(!res.ok) throw new Error("Supabase " + res.status);
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
+}
+const fetchAll = () => sb(TABLE + "?select=*&order=updated_at.desc");
+const upsertRow = (rec) => sb(TABLE, { method:"POST", headers:{ "Prefer":"resolution=merge-duplicates" }, body: JSON.stringify([rec]) });
+const deleteRow = (id) => sb(TABLE + "?id=eq." + encodeURIComponent(id), { method:"DELETE" });
+
+/* ================= MERGE (self-healing, newest wins per item/field) ================= */
+function mergeRecords(a, b){
+  if(!a) return b; if(!b) return a;
+  const out = JSON.parse(JSON.stringify(new Date(a.updated_at) >= new Date(b.updated_at) ? a : b));
+  const [x, y] = [a, b];
+  // per-item newest timestamp wins
+  out.data.items = {};
+  const keys = new Set([...Object.keys(x.data.items||{}), ...Object.keys(y.data.items||{})]);
+  keys.forEach(k=>{
+    const ix = (x.data.items||{})[k], iy = (y.data.items||{})[k];
+    if(ix && iy) out.data.items[k] = new Date(ix.ts) >= new Date(iy.ts) ? ix : iy;
+    else out.data.items[k] = ix || iy;
+  });
+  // scalar fields by fieldTs
+  out.data.fieldTs = out.data.fieldTs || {};
+  ["name","goLive","notes"].forEach(f=>{
+    const tx = new Date((x.data.fieldTs||{})[f]||0), ty = new Date((y.data.fieldTs||{})[f]||0);
+    const src = tx >= ty ? x : y;
+    if(f === "name") out.name = src.name;
+    else out.data[f] = src.data[f] || "";
+    out.data.fieldTs[f] = (src.data.fieldTs||{})[f] || new Date(0).toISOString();
+  });
+  return out;
+}
+
+/* ================= SYNC ================= */
+function setSync(state, txt){
+  const pill = document.getElementById("syncPill");
+  pill.className = "sync " + state;
+  document.getElementById("syncTxt").textContent = txt;
+}
+async function pullCloud(){
+  if(!hasKey || !navigator.onLine){ setSync(hasKey?"err":"", hasKey?"Offline — saved locally":"Local only"); return; }
+  try{
+    setSync("busy","Syncing…");
+    const rows = await fetchAll();
+    (rows||[]).forEach(r=>{
+      cache.clients[r.id] = mergeRecords(cache.clients[r.id], r);
+    });
+    saveCache();
+    setSync("ok","Synced");
+  }catch(e){ setSync("err","Sync error — saved locally"); }
+}
+function schedulePush(id){
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(()=>pushClient(id), 800);
+}
+async function pushClient(id){
+  const rec = cache.clients[id];
+  if(!rec) return;
+  if(!hasKey || !navigator.onLine){ setSync(hasKey?"err":"", hasKey?"Offline — saved locally":"Local only"); return; }
+  try{
+    setSync("busy","Syncing…");
+    await upsertRow(rec);
+    setSync("ok","Synced");
+  }catch(e){ setSync("err","Sync error — saved locally"); }
+}
+
+/* ================= HELPERS ================= */
+const esc = s => (s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function slug(name){
+  const base = name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "client";
+  let id = base, n = 2;
+  while(cache.clients[id]) id = base + "-" + n++;
+  return id;
+}
+function progress(rec){
+  let done = 0;
+  GROUPS.forEach(g=>g.items.forEach(it=>{ if(rec.data.items[it.k]?.c) done++; }));
+  return { done, total: TOTAL_ITEMS, pct: Math.round(done/TOTAL_ITEMS*100) };
+}
+function touch(rec){ rec.updated_at = new Date().toISOString(); saveCache(); schedulePush(rec.id); }
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 1800);
+}
+
+/* ================= RENDER: HOME ================= */
+function renderHome(){
+  document.getElementById("homeView").classList.remove("hidden");
+  document.getElementById("clientView").classList.add("hidden");
+  const q = document.getElementById("searchIn").value.toLowerCase();
+  const list = document.getElementById("clientList");
+  const recs = Object.values(cache.clients)
+    .filter(r=>!q || r.name.toLowerCase().includes(q))
+    .sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
+  if(!recs.length){
+    list.innerHTML = '<div class="empty">' + (q ? "No clients match that search." : "No checklists yet — start one with + New client.") + '</div>';
+    return;
+  }
+  list.innerHTML = recs.map(r=>{
+    const p = progress(r);
+    const circ = 2*Math.PI*19, off = circ*(1-p.pct/100);
+    return `<div class="clientrow" data-id="${esc(r.id)}">
+      <div class="ring">
+        <svg width="46" height="46"><circle cx="23" cy="23" r="19" fill="none" stroke="#E9F1FF" stroke-width="5"/>
+        <circle cx="23" cy="23" r="19" fill="none" stroke="#28B97B" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg>
+        <span class="pct">${p.pct}%</span>
+      </div>
+      <div class="info">
+        <div class="nm">${esc(r.name)}</div>
+        <div class="meta">${p.done}/${p.total} complete${r.data.goLive ? " · Go-live " + esc(r.data.goLive) : ""}</div>
+      </div>
+    </div>`;
+  }).join("");
+  list.querySelectorAll(".clientrow").forEach(el=>el.addEventListener("click",()=>openClient(el.dataset.id)));
+}
+
+/* ================= RENDER: CLIENT ================= */
+function openClient(id, push=true){
+  const rec = cache.clients[id];
+  if(!rec){ toast("Checklist not found"); renderHome(); return; }
+  current = id;
+  if(push){
+    const u = new URL(location.href); u.searchParams.set("client", id);
+    history.replaceState(null,"",u);
+  }
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("clientView").classList.remove("hidden");
+  document.getElementById("nameIn").value = rec.name;
+  document.getElementById("goliveIn").value = rec.data.goLive || "";
+  document.getElementById("notesIn").value = rec.data.notes || "";
+  renderSections(rec);
+  renderProgress(rec);
+  renderStamp(rec);
+  window.scrollTo(0,0);
+}
+function renderSections(rec){
+  const host = document.getElementById("sections");
+  host.innerHTML = GROUPS.map(g=>{
+    const done = g.items.filter(it=>rec.data.items[it.k]?.c).length;
+    return `<div class="sect">
+      <div class="secthead"><span class="t">${g.title}</span><span class="c">${done}/${g.items.length}</span></div>
+      <div class="items">${g.items.map(it=>{
+        const on = rec.data.items[it.k]?.c;
+        return `<div class="item${on?" done":""}" data-k="${it.k}">
+          <div class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="txt"><div class="main">${esc(it.t)}</div>${it.d?`<div class="d">${esc(it.d)}</div>`:""}</div>
+        </div>`;
+      }).join("")}</div>
+    </div>`;
+  }).join("");
+  host.querySelectorAll(".item").forEach(el=>el.addEventListener("click",()=>{
+    const k = el.dataset.k, r = cache.clients[current];
+    const cur = r.data.items[k]?.c;
+    r.data.items[k] = { c: !cur, ts: new Date().toISOString() };
+    touch(r);
+    renderSections(r); renderProgress(r); renderStamp(r);
+  }));
+}
+function renderProgress(rec){
+  const p = progress(rec);
+  document.getElementById("overallPct").textContent = p.pct + "% · " + p.done + "/" + p.total;
+  document.getElementById("overallBar").style.width = p.pct + "%";
+}
+function renderStamp(rec){
+  document.getElementById("stamp").textContent = "Last updated " + new Date(rec.updated_at).toLocaleString();
+}
+
+/* ================= EVENTS ================= */
+document.getElementById("newBtn").addEventListener("click",()=>{
+  const name = prompt("Client name:");
+  if(!name || !name.trim()) return;
+  const rec = blankRecord(slug(name), name.trim());
+  cache.clients[rec.id] = rec;
+  touch(rec);
+  openClient(rec.id);
+});
+document.getElementById("searchIn").addEventListener("input", renderHome);
+document.getElementById("backBtn").addEventListener("click",()=>{
+  current = null;
+  const u = new URL(location.href); u.searchParams.delete("client");
+  history.replaceState(null,"",u);
+  renderHome();
+});
+document.getElementById("copyBtn").addEventListener("click",()=>{
+  const u = new URL(location.href); u.searchParams.set("client", current);
+  navigator.clipboard.writeText(u.toString())
+    .then(()=>toast("Link copied — paste it into Salesforce"))
+    .catch(()=>prompt("Copy this link:", u.toString()));
+});
+document.getElementById("delBtn").addEventListener("click", async ()=>{
+  const rec = cache.clients[current];
+  if(!confirm('Delete the checklist for "' + rec.name + '"? This removes it everywhere.')) return;
+  delete cache.clients[current];
+  saveCache();
+  if(hasKey && navigator.onLine){ try{ await deleteRow(rec.id); }catch(e){} }
+  current = null;
+  const u = new URL(location.href); u.searchParams.delete("client");
+  history.replaceState(null,"",u);
+  renderHome();
+  toast("Checklist deleted");
+});
+document.getElementById("nameIn").addEventListener("input", e=>{
+  const r = cache.clients[current]; if(!r) return;
+  r.name = e.target.value; r.data.fieldTs.name = new Date().toISOString(); touch(r);
+});
+document.getElementById("goliveIn").addEventListener("change", e=>{
+  const r = cache.clients[current]; if(!r) return;
+  r.data.goLive = e.target.value; r.data.fieldTs.goLive = new Date().toISOString(); touch(r);
+});
+document.getElementById("notesIn").addEventListener("input", e=>{
+  const r = cache.clients[current]; if(!r) return;
+  r.data.notes = e.target.value; r.data.fieldTs.notes = new Date().toISOString(); touch(r);
+});
+window.addEventListener("online", ()=>{ pullCloud().then(()=>{ current ? openClient(current,false) : renderHome(); }); });
+
+/* ================= INIT ================= */
+(async function init(){
+  if(!hasKey) document.getElementById("setupNote").classList.remove("hidden");
+  const param = new URL(location.href).searchParams.get("client");
+  // render instantly from local cache
+  if(param && cache.clients[param]) openClient(param,false); else renderHome();
+  // then pull cloud + re-render
+  await pullCloud();
+  if(param && cache.clients[param]) openClient(param,false);
+  else if(current) openClient(current,false);
+  else renderHome();
+})();
+</script>
+</body>
+</html>
